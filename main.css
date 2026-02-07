@@ -16,6 +16,16 @@
 }
 /* 1. Estilo para o Cabeçalho (Header) */
 /* No seu arquivo main.css */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Garante que o container não quebre em telas muito pequenas */
+.container {
+    width: 100%;
+    padding: 0 15px;
+}
 
 header {
     /* 1. Fixa o cabeçalho no topo da tela */
@@ -32,26 +42,77 @@ header {
     padding: 2px; /* Espaçamento vertical */
 }
 /* 2. Estilo para o Container da Navegação */
+/* Container Principal do Header */
 .container.nav {
-    /* Usa Flexbox para alinhar a logo e o menu lado a lado */
     display: flex;
-    /* Alinha a logo e o menu verticalmente (no centro) */
     align-items: center; 
-    /* Coloca o máximo de espaço entre a logo e o menu */
-    justify-content: space-between; 
+    justify-content: space-between; /* Empurra logo para esquerda e menu para direita */
+    height: 70px;
+    position: relative;
 }
 
-/* 3. Estilo para a Logo */
-.brand .logo-img {
-    /* Ajuste o tamanho da logo conforme o design */
-    height: 15px; 
+/* Alinhamento do Ícone com o Texto */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Espaço entre o X e o texto */
+}
+
+.logo-icon {
+    height:    200px; /* Tamanho do ícone conforme a imagem 2 */
     width: auto;
-    position: absolute;
-    left: 0;
-    
-    /* Para colocar no canto, a logo está à esquerda do container, que já tem padding */
 }
 
+/* Estilização do Texto seguindo a Imagem 1 */
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+}
+
+.logo-main {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.logo-sub {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 5px; /* Efeito de letras espalhadas da foto 1 */
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Menu e Botão Mobile */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+@media (max-width: 980px) {
+    .menu-toggle { display: block; }
+    
+    #nav-list {
+        display: none; /* Esconde o menu no mobile por padrão */
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: rgba(11, 11, 11, 0.95);
+        padding: 20px;
+    }
+
+    #nav-list.active {
+        display: flex; /* Mostra quando o botão for clicado */
+    }
+}
 html {
     scroll-behavior: smooth; 
 }
@@ -84,22 +145,49 @@ header{
     background:linear-gradient(180deg, rgba(26,26,26,0.9), rgba(26,26,26,0.6));
     border-bottom:1px solid rgba(255,255,255,0.03);
 }
-.nav{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    height:64px;
-}
-.brand{
-    display:flex;
-    gap:12px;
-    align-items:center;
+/* Container principal que separa Logo (esquerda) de Menu (direita) */
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
 }
 
-/* ESTILO DO LOGO ATUALIZADO (no cabeçalho) */
-.brand .logo-img {
-  height: 230px; 
-  width: auto; 
+/* Alinha o ícone e as letras lado a lado */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px; /* Espaço entre o ícone 'X' e o texto */
+}
+
+/* Ajuste do ícone (o símbolo da imagem 2) */
+.logo-icon {
+    height: 100px; /* Tamanho proporcional ao texto */
+    width: auto;
+}
+
+/* Organiza o texto Mazzo Drones um em cima do outro */
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1; /* Deixa as palavras mais próximas verticalmente */
+}
+
+/* Estilo da palavra MAZZO (conforme imagem 1) */
+.logo-main {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Estilo da palavra Drones (fina e espalhada conforme imagem 1) */
+.logo-sub {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 5px; /* Cria o efeito de letras afastadas */
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.7);
 }
 nav ul{
     display:flex;
@@ -405,4 +493,62 @@ footer{
     nav ul{
         display:none;
     } 
+}
+/* No seu arquivo main.css, substitua ou adicione dentro de um media query */
+@media (max-width: 768px) {
+    .brand .logo-img {
+        height: 60px; /* Tamanho muito mais amigável para celular */
+        position: static; /* Remove o posicionamento absoluto que pode quebrar o layout */
+    }
+
+    .nav {
+        height: auto;
+        padding: 10px 0;
+        flex-direction: column; /* Alinha logo e menu verticalmente se necessário */
+    }
+}
+@media (max-width: 768px) {
+    /* Seção Quem Somos */
+    #about .container > div { 
+        grid-template-columns: 1fr !important; /* Força uma coluna */
+    }
+
+    /* Seção Contato */
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Ajuste de padding nas seções para não ficarem coladas */
+    section {
+        padding: 40px 0;
+    }
+}
+.menu-toggle {
+    display: none; /* Escondido no PC */
+    background: none;
+    border: none;
+    color: var(--white);
+    font-size: 30px;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block; /* Aparece no celular */
+    }
+
+    nav ul {
+        display: none; /* Esconde a lista por padrão */
+        flex-direction: column;
+        width: 100%;
+        background: var(--black);
+        position: absolute;
+        top: 64px;
+        left: 0;
+        padding: 20px;
+    }
+
+    nav ul.active {
+        display: flex; /* Aparece quando clicado */
+    }
 }
